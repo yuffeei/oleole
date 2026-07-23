@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Per molts anys Gerard ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+overflow:hidden;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:0.7s;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+transform:translateY(30px);
+}
+
+h1{
+font-size:55px;
+color:white;
+text-align:center;
+text-shadow:2px 2px 8px rgba(0,0,0,.2);
+padding:20px;
+}
+
+p{
+font-size:28px;
+color:white;
+text-align:center;
+padding:15px;
+max-width:700px;
+}
+
+button{
+margin-top:40px;
+padding:18px 45px;
+font-size:22px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:white;
+color:#ff4d8d;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#s1{
+background:#ffc7dd;
+}
+
+#s2{
+background:#ff9ec4;
+}
+
+#s3{
+background:#ff77b2;
+}
+
+.emoji{
+position:absolute;
+font-size:35px;
+animation:fall linear infinite;
+opacity:.8;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-100px);
+}
+
+100%{
+transform:translateY(110vh);
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div id="s1" class="screen">
+
+<h1>Hola! 💕</h1>
+
+<button onclick="next(2)">Clica aquí ✨</button>
+
+</div>
+
+<div id="s2" class="screen hidden">
+
+<h1>Per molts anys Gerard! 💕</h1>
+
+<button onclick="next(3)">Continua 🎈</button>
+
+</div>
+
+<div id="s3" class="screen hidden">
+
+<h1>Moltes felicitatss! 🎂</h1>
+
+<p>L'any que ve ho celebrem junts 👐🏻💖</p>
+
+</div>
+
+<script>
+
+function next(n){
+
+document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
+
+document.getElementById("s"+n).classList.remove("hidden");
+
+}
+
+const emojis=["💖","💕","❤️","🎈","🎈","🎈","💗","💝"];
+
+for(let i=0;i<70;i++){
+
+let e=document.createElement("div");
+
+e.className="emoji";
+
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+e.style.left=Math.random()*100+"vw";
+
+e.style.animationDuration=(5+Math.random()*8)+"s";
+
+e.style.animationDelay=(Math.random()*6)+"s";
+
+e.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(e);
+
+}
+
+</script>
+<audio id="music" loop>
+  <source src="standbyme.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let started = false;
+
+function next(n){
+
+    if(!started){
+        document.getElementById("music").play();
+        started = true;
+    }
+
+    document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
+    document.getElementById("s"+n).classList.remove("hidden");
+}
+</script>
+</body>
+</html>
